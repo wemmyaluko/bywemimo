@@ -36,25 +36,51 @@ It no longer needs Articulate.
 - The course is complete with four modules and a course summary.
 - **Final essay submit button:** it currently opens an email to you. To use a Google Form instead, send Claude the form link.
 
-## Deploy to Netlify (drag and drop)
+## Webinar page
 
-1. Go to https://app.netlify.com and sign up (free).
-2. Open **Sites**, then drag the whole **`site`** folder onto the "Drag and drop your site output folder here" box.
-3. Netlify gives you an address like `something-random.netlify.app`. Open it and click around to check.
-4. To update the site later: open the site in Netlify → **Deploys** → drag the `site` folder in again.
+- Page: `site/webinar.html` (menu item "Webinar", highlighted, after Contact on every page).
+- It is now a **recap** of the 28 November 2026 webinar: speakers, takeaways, attendee quotes, audience
+  questions and photos. Registration and the Luma embed have been removed.
+- To remove the menu item later, delete the line `<li><a class="nav-cta" ...>Webinar</a></li>` from
+  each page. To add a recording, send Claude the link.
+
+## Deploy (GitHub + Vercel)
+
+The site lives in your GitHub repository, and Vercel is connected to it. Every time a change reaches
+GitHub, Vercel rebuilds the site by itself, usually within a minute. There's no upload step on Vercel.
+
+**When this guide says "re-upload", it means: get the changed files into GitHub.** Two ways:
+
+- **On github.com (no software needed):** open your repository, go to the folder that matches the file
+  (for example `assets/images/` for a photo), click **Add file → Upload files**, drop the files in, and
+  click **Commit changes**. Uploading a file with the same name replaces the old one.
+- **From a copy of the repository on your computer:** copy the changed files in, then commit and push
+  (GitHub Desktop is the easiest way, or ask Claude).
+
+Then check it worked:
+
+1. Go to https://vercel.com, open the project, and look at **Deployments**. The newest one should say
+   **Ready** (a red **Error** means the build failed; click it to see why).
+2. Open the live site and click around. If you still see the old version, refresh with Cmd+Shift+R.
+
+Notes:
+
+- Upload the files to the same paths they have inside `site/`. If your repository has the site files at
+  the top level (no `site` folder), `site/webinar.html` goes at the top, `site/css/styles.css` in `css/`, and so on.
+- `vercel.json` turns on clean addresses, so `bywemimo.com/webinar` works as well as `/webinar.html`.
+- `.htaccess` is ignored by Vercel. It only matters on an Apache host.
 
 ## Connect bywemimo.com
 
-1. In Netlify, open your site → **Domain management** → **Add a domain** → type `bywemimo.com` → **Verify** → **Add domain**.
-2. Netlify shows you DNS settings. The simplest option is **Netlify DNS**: choose
-   "Set up Netlify DNS", and Netlify gives you 4 nameservers (like `dns1.p01.nsone.net`).
-3. Log in to the company where you bought bywemimo.com (GoDaddy, Namecheap, etc.), find
-   **Nameservers** for the domain, choose "Custom", and paste in Netlify's 4 nameservers.
-   - Don't want to change nameservers? Instead add the two records Netlify lists at your registrar:
-     an **A record** for `@` pointing to Netlify's load balancer IP, and a **CNAME** for `www`
-     pointing to your `*.netlify.app` address.
-4. Wait (usually under an hour, sometimes up to 24 hours). Netlify then turns on HTTPS automatically.
-   Under **Domain management → HTTPS** you'll see "Your site has HTTPS enabled".
+If the domain already opens your site, skip this.
+
+1. In Vercel, open the project → **Settings → Domains** → type `bywemimo.com` → **Add**.
+   Add `www.bywemimo.com` too when Vercel offers it.
+2. Vercel shows the DNS records to add. Log in to the company where you bought bywemimo.com
+   (GoDaddy, Namecheap, etc.), open the DNS settings for the domain, and add exactly what Vercel lists.
+   It's usually an **A record** for `@` and a **CNAME** for `www`.
+3. Wait (usually under an hour, sometimes up to 24 hours). Vercel then turns on HTTPS automatically,
+   and the domain shows **Valid Configuration** in **Settings → Domains**.
 
 ## Add a new lesson
 
@@ -71,7 +97,15 @@ If a lesson has no slide file yet, set `file: ""` in its `slides` and the button
 
 All words are plain HTML in the `site/*.html` files. Open one in any text editor (Notepad or VS Code),
 change the words between the tags, save, and re-upload. Colors, fonts, and spacing are in
-`site/css/styles.css` at the top, under `:root`.
+`site/css/styles.css` at the top, under `:root`. The "Sunset" accent colors (teal, gold, berry) and the
+back-to-top button styles are in the section headed "Sunset accents"; the button itself is added by `js/main.js`.
+
+**Home page (editorial design)** — styles under "Home page (editorial)" in `styles.css`; they apply only to
+`index.html` (its `<html>` tag has `class="ed"`). Headings use Cormorant Garamond, text uses Figtree.
+- Sections are `<section class="ed-split">`: half photo, half text. Add `ed-split--flip` to put the photo on the left.
+- To change a photo, edit the `<img src="...">` inside that section's `ed-split__media`.
+- Logo strip: the `<ul class="ed-logos">` list; logos live in `site/assets/images/logos/`.
+- Numbers that count up: any number at the start of a `glance__value` (e.g. "6 courses") counts up automatically.- Visitors who turn on "reduce motion" on their device see everything still, with no animation.
 
 ## Replacing a photo
 
