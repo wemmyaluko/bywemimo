@@ -1366,7 +1366,7 @@ ul.course-list { list-style: disc; }
 }
 .webinar-hero__text { display: flex; flex-direction: column; gap: 18px; }
 .webinar-hero__text .button-row { margin-top: 6px; }
-.webinar-hero__flyer img {
+.webinar-hero__media img {
   width: 100%;
   height: auto;
   border-radius: var(--radius-photo);
@@ -1411,7 +1411,7 @@ ul.course-list { list-style: disc; }
 .chat-bubble--bot { align-self: flex-end; background: #FBEDEA; border: 1px solid #E6B3A8; color: var(--error); border-bottom-right-radius: 4px; }
 
 .webinar-intro { max-width: 40em; margin-top: 8px; }
-.webinar-audience { display: flex; flex-direction: column; gap: 24px; padding-top: var(--section-y-md); padding-bottom: var(--section-y-md); }
+.webinar-audience, .webinar-section { display: flex; flex-direction: column; gap: 24px; padding-top: var(--section-y-md); padding-bottom: var(--section-y-md); }
 .webinar-audience .audience-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .promise-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
 .promise-list li { display: flex; gap: 16px; align-items: flex-start; padding: 24px; }
@@ -1456,8 +1456,54 @@ ul.course-list { list-style: disc; }
 
 @media (max-width: 899.98px) {
   .webinar-hero, .webinar-why, .webinar-two { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .webinar-hero__flyer { max-width: 420px; }
+  .webinar-hero__media { max-width: 560px; }
 }
+
+/* ---------- Webinar recap (past event) ---------- */
+.webinar-subtitle { font-family: var(--font-heading); font-size-adjust: var(--heading-adjust); font-size: clamp(22px, 2.6vw, 28px); font-style: italic; line-height: 1.3; margin-top: -8px; }
+.webinar-note { font-size: 15px; color: var(--text-soft); }
+
+/* At a glance: six numbers, 3 x 2 on desktop, 2 columns on small screens */
+.stat-grid.stat-grid--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-card.glance__item { gap: 4px; }
+.stat-grid--six .stat-card:nth-child(5) { --stat-c: var(--slate); }
+.stat-grid--six .stat-card:nth-child(6) { --stat-c: var(--ink); }
+.ed .stat-card .glance__value { color: var(--stat-c, var(--brown)); }
+@media (max-width: 899.98px) {
+  .stat-grid.stat-grid--six { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+}
+@media (max-width: 600px) {
+  .stat-grid--six .stat-card { padding: 20px 16px; }
+  .stat-grid--six .stat-card .glance__value { font-size: 34px; }
+  .stat-grid--six .stat-card .glance__label { font-size: 15px; }
+}
+
+/* Speakers: round photo, name, talk, summary */
+.speaker-card { display: flex; flex-direction: column; gap: 12px; padding: 28px; }
+.speaker-card__photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; }
+.speaker-card h3 { margin-top: 6px; }
+.speaker-card__talk { font-weight: 650; font-size: 17px; line-height: 1.45; }
+.speaker-card__summary { font-size: 16px; color: var(--text-muted); }
+.promise-list p { font-size: 16px; color: var(--text-muted); }
+
+/* Testimonials: quote larger, first name underneath */
+figure.quote-card { display: flex; flex-direction: column; gap: 16px; }
+.quote-card blockquote { margin: 0; font-family: var(--font-heading); font-size-adjust: var(--heading-adjust); font-size: 22px; font-style: italic; line-height: 1.45; color: var(--cream-light); }
+.quote-card figcaption { margin-top: auto; font-size: 15px; font-weight: 600; color: var(--on-dark); }
+.quote-card--wide { flex-basis: 100%; padding: 32px; border-left: 2px solid var(--terracotta-light); }
+.quote-card--wide blockquote { font-size: clamp(22px, 2.8vw, 27px); max-width: 46em; }
+.quote-card .label-caps { color: var(--terracotta-light); }
+
+/* Questions and ideas */
+.webinar-two--flush { padding-top: 0; padding-bottom: 0; }
+.webinar-part { display: flex; flex-direction: column; gap: 16px; }
+
+/* Photos and the flyer */
+.webinar-photos figure { flex: 1 1 300px; }
+.webinar-photos .photo { aspect-ratio: 2 / 1; }
+.webinar-flyer { max-width: 280px; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.webinar-flyer img { width: 100%; height: auto; border: 1px solid var(--border); }
+.webinar-flyer figcaption { font-size: 15px; color: var(--text-muted); }
 
 /* ==========================================================================
    Long-form pages (thesis abstract, full teaching philosophy)
