@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thank-you flyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800;900&display=block" rel="stylesheet">
+<style>
+  /* Colours taken from the original webinar flyer */
+  :root {
+    --navy: #0b0e3f;
+    --navy-2: #151a5e;
+    --navy-3: #1d2475;
+    --orange: #ffb84d;
+    --cyan: #19c3f7;
+    --lime: #c4f35a;
+    --blue: #3db4ff;
+    --purple: #c96ce6;
+    --violet: #6a3ce6;
+    --white: #ffffff;
+    --soft: #c9cdf5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--navy); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: 1080px 1350px; margin: 0; }
+  @media print {
+    html { height: 1346px; overflow: hidden; }
+    html:has(body.story) { height: 1916px; }
+    body { height: 1346px; } body.story { height: 1916px; }
+  }
+  body {
+    width: 1080px; height: 1350px; overflow: hidden;
+    font-family: Montserrat, Arial, sans-serif; color: var(--white);
+    position: relative;
+  }
+  body.story { height: 1920px; }
+
+  /* Background shapes, echoing the original flyer */
+  .shape { position: absolute; border-radius: 50%; background: var(--navy-2); }
+  .shape--a { width: 620px; height: 620px; left: -260px; top: 380px; }
+  .shape--b { width: 460px; height: 460px; right: -200px; top: 120px; background: var(--navy-3); opacity: .7; }
+  .shape--c { width: 520px; height: 520px; right: -140px; bottom: -260px; }
+  .leaf {
+    position: absolute; right: -40px; top: -60px; width: 260px; height: 260px;
+    background: var(--purple); opacity: .9;
+    border-radius: 0 100% 0 100%; transform: rotate(18deg);
+  }
+  .leaf--small {
+    right: auto; top: auto; left: 30px; top: 560px; width: 56px; height: 56px;
+    background: var(--blue); opacity: .55; transform: rotate(-30deg);
+  }
+
+  .wrap {
+    position: relative; z-index: 1; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 80px 72px 64px;
+  }
+
+  .kicker {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 14px;
+    background: var(--white); color: var(--navy);
+    font-weight: 700; font-size: 26px;
+    padding: 14px 30px; border-radius: 999px;
+  }
+  .kicker svg { width: 26px; height: 26px; }
+
+  h1 {
+    font-family: Anton, Impact, sans-serif; font-weight: 400;
+    text-transform: uppercase; line-height: .9; letter-spacing: 1px;
+    margin-top: 34px;
+  }
+  h1 .l1 { display: block; color: var(--orange); font-size: 204px; white-space: nowrap; }
+  h1 .l2 { display: block; color: var(--cyan); font-size: 104px; margin-top: 12px; }
+
+  .theme {
+    margin-top: 28px; font-weight: 800; font-size: 26px; line-height: 1.3;
+    text-transform: uppercase; color: var(--white); max-width: 880px;
+  }
+  .theme span { color: var(--soft); font-weight: 700; }
+
+  .speakers {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    margin-top: 44px;
+  }
+  .speaker { text-align: center; }
+  .speaker__photo {
+    width: 190px; height: 190px; margin: 0 auto; border-radius: 50%;
+    padding: 10px; background: var(--ring);
+  }
+  .speaker__photo img {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+  }
+  .speaker__tag {
+    display: inline-block; margin-top: 18px; padding: 4px 12px;
+    background: var(--navy); border: 2px solid var(--ring); color: var(--ring);
+    font-weight: 800; font-size: 16px; letter-spacing: 2px;
+  }
+  .speaker__name {
+    margin-top: 14px; font-weight: 900; font-size: 27px; line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .speaker__role {
+    margin-top: 8px; font-weight: 600; font-size: 18px; line-height: 1.25;
+    color: var(--soft); text-transform: uppercase; letter-spacing: .5px;
+  }
+  .speaker--wemimo { --ring: var(--lime); }
+  .speaker--pelumi { --ring: var(--blue); }
+  .speaker--moussa { --ring: var(--purple); }
+
+  .message {
+    margin-top: auto; padding-top: 32px; font-weight: 500; font-size: 28px; line-height: 1.4;
+    color: var(--white); max-width: 900px;
+  }
+  .message strong { color: var(--orange); font-weight: 800; }
+
+  .bar {
+    margin-top: 32px; display: grid; grid-template-columns: 1fr;
+  }
+  .bar > div {
+    padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .bar__label {
+    font-weight: 800; font-size: 15px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .bar__value { font-weight: 900; font-size: 26px; line-height: 1.15; text-transform: uppercase; }
+  .bar > div { background: var(--violet); padding: 26px 32px; }
+  .bar .bar__label { color: var(--white); opacity: .85; font-size: 17px; }
+  .bar .bar__value { font-size: 34px; }
+
+  /* Story (9:16) layout: more room, so everything grows a little */
+  body.story .wrap { padding: 130px 72px 120px; }
+  body.story h1 { margin-top: 60px; }
+  body.story h1 .l1 { font-size: 216px; }
+  body.story h1 .l2 { font-size: 110px; }
+  body.story .theme { margin-top: 44px; font-size: 30px; }
+  body.story .speakers { grid-template-columns: 1fr; gap: 30px; margin-top: 64px; }
+  body.story .speaker {
+    display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 36px; text-align: left;
+  }
+  body.story .speaker__photo { width: 180px; height: 180px; margin: 0; }
+  body.story .speaker__tag { margin-top: 0; justify-self: start; }
+  body.story .speaker__name { margin-top: 0; font-size: 36px; }
+  body.story .speaker__role { margin-top: 0; font-size: 21px; }
+  body.story .speaker__text { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  body.story .message { font-size: 34px; }
+  body.story .bar { margin-top: 44px; }
+  body.story .bar .bar__value { font-size: 38px; }
+  body.story .shape--a { top: 900px; }
+  body.story .leaf--small { top: 1400px; left: auto; right: 120px; }
+</style>
+</head>
+<body>
+  <div class="shape shape--a"></div>
+  <div class="shape shape--b"></div>
+  <div class="shape shape--c"></div>
+  <div class="leaf"></div>
+  <div class="leaf leaf--small"></div>
+
+  <main class="wrap">
+    <p class="kicker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      28 November 2026 · Webinar
+    </p>
+
+    <h1><span class="l1">Thank you</span><span class="l2">for joining us</span></h1>
+
+    <p class="theme">Building Tech Products That Listen: <span>A Framework for Multilingual Users</span></p>
+
+    <div class="speakers">
+      <div class="speaker speaker--wemimo">
+        <div class="speaker__photo"><img src="../site/assets/images/webinar-wemimo.jpg" alt=""></div>
+        <div class="speaker__text">
+          <span class="speaker__tag">HOST</span>
+          <p class="speaker__name">Wemimo Aluko</p>
+          <p class="speaker__role">Language educator</p>
+        </div>
+      </div>
+      <div class="speaker speaker--pelumi">
+        <div class="speaker__photo"><img src="../site/assets/images/webinar-pelumi.jpg" alt=""></div>
+        <div class="speaker__text">
+          <span class="speaker__tag">SPEAKER</span>
+          <p class="speaker__name">Oluwapelumi Adebanji</p>
+          <p class="speaker__role">AI innovation &amp; business developer</p>
+        </div>
+      </div>
+      <div class="speaker speaker--moussa">
+        <div class="speaker__photo"><img src="../site/assets/images/webinar-moussa.jpg" alt=""></div>
+        <div class="speaker__text">
+          <span class="speaker__tag">SPEAKER</span>
+          <p class="speaker__name">Moussa Barry</p>
+          <p class="speaker__role">Language educator</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="message">To everyone who joined, asked questions and shared ideas: <strong>thank you.</strong> You made it a great conversation. See you at the next one!</p>
+
+    <div class="bar">
+      <div><span class="bar__label">Missed it? Read the recap</span><span class="bar__value">bywemimo.com/webinar</span></div>
+    </div>
+  </main>
+
+  <script>
+    if (location.hash === '#story') {
+      document.body.classList.add('story');
+      var page = document.createElement('style');
+      page.textContent = '@page { size: 1080px 1920px; margin: 0; }';
+      document.head.appendChild(page);
+    }
+  </script>
+</body>
+</html>

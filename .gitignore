@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Personal / loose files kept local
+/Wemimo-Aluko-CV.pdf
+/Wemimo-Aluko-CV.docx
+/Mozilla-LOI-Draft.md
+/*.png
+/*.jpg
+/.claude/
+
+# video-edit: keep scripts, drop media and environments
+video-edit/.venv*/
+video-edit/**/*.mp4
+video-edit/**/*.mkv
+video-edit/**/*.mov
+video-edit/**/*.MOV
+video-edit/**/*.wav
+video-edit/**/*.npy
+video-edit/**/*.png
+video-edit/**/__pycache__/
+
+# Third-party binaries and licensed system fonts
+video-edit/bin/
+video-edit/fonts/

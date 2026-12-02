@@ -1,0 +1,18 @@
+# Clean URLs for Apache hosting: /about instead of /about.html
+# (bywemimo.com runs on Vercel, which uses vercel.json instead; this file is for Apache hosts.)
+
+Options -MultiViews
+RewriteEngine On
+
+# /index.html and /folder/index.html -> / and /folder/
+RewriteCond %{THE_REQUEST} \s/+(.*?/)?index\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# /page.html -> /page
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L,NE]
+
+# Serve /page from page.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]

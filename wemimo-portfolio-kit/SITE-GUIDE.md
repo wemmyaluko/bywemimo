@@ -36,6 +36,16 @@ It no longer needs Articulate.
 - The course is complete with four modules and a course summary.
 - **Final essay submit button:** it currently opens an email to you. To use a Google Form instead, send Claude the form link.
 
+## Books page
+
+- Page: `site/books.html` (menu item "Books", after Learning Design, on every page and in the footer).
+- It sells **No Code, No Stress** through Selar: https://selar.com/9663w85gv5
+- Images: `site/assets/images/book-no-code-cover.jpg` and `book-no-code-mockup.jpg`.
+- **When the launch offer ends**, change the "Price" line in `site/books.html` to "₦10,000 / $24 / £19"
+  and remove "· Launch price" from the small label at the top. Or tell Claude.
+- To add *Flagged* or another book, send Claude its Selar link.
+- Copies of the pages from before the Books page was added are in `before-books-page/` (not for upload).
+
 ## Webinar page
 
 - Page: `site/webinar.html` (menu item "Webinar", highlighted, after Contact on every page).
