@@ -36,6 +36,15 @@ It no longer needs Articulate.
 - The course is complete with four modules and a course summary.
 - **Final essay submit button:** it currently opens an email to you. To use a Google Form instead, send Claude the form link.
 
+## Links page (replaces Linktree)
+
+- Page: `site/links.html`, online at **bywemimo.com/links**. Put that address in your Instagram bio.
+- It is not in the menu on purpose; it's only for social media bios.
+- The ebook card at the top uses the same Selar link as the Books page (`selar.com/9663w85gv5`).
+  If the link changes, search all files for it and replace every copy.
+- To add a link, copy one `<li>...</li>` block in the list and change the words and the address.
+  To remove one, delete its `<li>...</li>` block. Styles are under "Links page" at the end of `css/styles.css`.
+
 ## Webinar page
 
 - Page: `site/webinar.html` (menu item "Webinar", highlighted, after Contact on every page).
